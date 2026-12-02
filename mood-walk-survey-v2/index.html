@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff2f6">
+<title>Опрос особой важности 💌</title>
+<style>
+:root{--rose:#e77d9d;--rose2:#f3a8bd;--plum:#8e5269;--ink:#51414a;--muted:#927f88;--line:#f2dce4;--white:#fffdfd}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:25px 14px;display:grid;place-items:center;overflow-x:hidden;color:var(--ink);font-family:ui-rounded,"Segoe UI",system-ui,sans-serif;background:radial-gradient(circle at 8% 8%,#ffe0e9 0,transparent 27%),radial-gradient(circle at 95% 90%,#eee2ff 0,transparent 30%),linear-gradient(135deg,#fff8fa,#fff4f7)}
+body:before,body:after{content:"";position:fixed;z-index:-1;width:220px;height:220px;border-radius:50%;filter:blur(50px);opacity:.4;animation:drift 9s ease-in-out infinite alternate}
+body:before{background:#ffb9cd;top:8%;right:5%}body:after{background:#d9c4ff;bottom:5%;left:3%;animation-delay:-4s}
+@keyframes drift{to{transform:translate(35px,-25px) scale(1.2)}}
+.card{width:min(100%,590px);position:relative;background:rgba(255,253,253,.88);backdrop-filter:blur(15px);border:1px solid #fff;border-radius:30px;padding:clamp(22px,5vw,43px);box-shadow:0 24px 80px #9f61741c,0 3px 12px #9f61740b;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#f5b3c5,#d98aaa,#c9b1ec)}
+.header{text-align:center;margin-bottom:22px}.seal{width:62px;height:62px;margin:auto;display:grid;place-items:center;border-radius:22px;background:linear-gradient(145deg,#ffe5ec,#fff4f7);font-size:30px;box-shadow:0 8px 22px #e99bb41f;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(5deg)}}
+h1{font-size:clamp(26px,6vw,35px);letter-spacing:-.8px;color:var(--plum);margin:14px 0 7px}
+.intro{color:var(--muted);line-height:1.6;margin:0;font-size:14px}
+.progress{display:flex;gap:6px;margin:25px 0 26px}.progress span{height:5px;flex:1;border-radius:9px;background:#f4e7eb;transition:background .35s,transform .35s}.progress span.active{background:linear-gradient(90deg,#ee9bb2,#d982a0);transform:scaleY(1.35)}
+.step{display:none;animation:enter .45s cubic-bezier(.2,.8,.2,1) both}.step.active{display:block}@keyframes enter{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+.kicker{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#c17b92;font-weight:800;margin-bottom:8px}
+h2{font-size:22px;line-height:1.3;color:#70495a;margin:0 0 8px}.hint{font-size:13px;color:var(--muted);line-height:1.55;margin:0 0 17px}
+.options{display:grid;gap:10px}.option{position:relative;display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:17px;padding:13px 15px;background:#fff;cursor:pointer;transition:.2s ease;line-height:1.35}
+.option:hover{border-color:#e8a1b5;transform:translateY(-2px);box-shadow:0 7px 18px #b66a8010}.option:has(input:checked){border-color:#e58ca7;background:#fff2f6;box-shadow:0 0 0 3px #e58ca71b}
+.option input{accent-color:#d97997;width:17px;height:17px;flex:none}
+.option.picked::after{content:"✨";position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:16px;animation:sparkle .7s ease both}
+@keyframes sparkle{0%{opacity:0;transform:translateY(-50%) scale(.4) rotate(-20deg)}50%{opacity:1;transform:translateY(-50%) scale(1.3) rotate(10deg)}100%{opacity:1;transform:translateY(-50%) scale(1) rotate(0)}}
+.rangebox{border:1px solid var(--line);border-radius:18px;padding:17px;background:#fff}.rangehead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;color:var(--muted);font-size:12px}.score{font-size:30px;font-weight:850;color:#b05f7b;transition:transform .2s}.score.pop{transform:scale(1.25)}.moodface{font-size:24px;text-align:center;margin-top:10px;transition:transform .3s}.moodface.pop{transform:scale(1.3) rotate(8deg)}
+input[type=range]{width:100%;accent-color:#dc819e}
+textarea,input[type=date],input[type=time]{font:inherit;color:var(--ink);width:100%;border:1px solid var(--line);border-radius:15px;padding:13px 14px;background:#fff;outline:none;transition:.2s}
+textarea{min-height:90px;resize:vertical}textarea:focus,input:focus{border-color:#e58ca7;box-shadow:0 0 0 3px #e58ca71b}
+.fieldlabel{display:block;font-size:13px;font-weight:750;margin:16px 0 8px}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1;min-width:0}
+.joke{margin-top:14px;border-radius:15px;padding:12px 14px;background:#fff4f7;color:#986278;font-size:13px;line-height:1.5;animation:enter .4s}
+.actions{display:flex;gap:10px;margin-top:23px}.btn{border:0;border-radius:16px;padding:14px 18px;font:inherit;font-weight:800;cursor:pointer;transition:.2s}.primary{flex:1;color:white;background:linear-gradient(110deg,#e98ba7,#d77e9d);box-shadow:0 9px 22px #d8759430;position:relative;overflow:hidden}.primary:hover{transform:translateY(-2px);filter:saturate(1.1)}.primary:active{transform:scale(.98)}.back{background:#fff1f5;color:#a45d76}.btn:disabled{opacity:.6;cursor:wait;transform:none}
+.note{font-size:11px;color:#a9949d;text-align:center;margin:17px 0 0;line-height:1.5}
+.done{text-align:center;padding:20px 0 4px;animation:enter .6s}.doneicon{font-size:54px;animation:bob 2s infinite}.done h2{font-size:27px;margin:12px 0}.done p{color:var(--muted);line-height:1.7;font-size:14px}
+.error{display:none;color:#b34060;font-size:13px;margin-top:12px;animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.hp{position:absolute;left:-9999px}
+
+/* МИЛЫЕ ФАКТЫ */
+.fact{margin:18px 0;display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-radius:18px;background:linear-gradient(120deg,#fff2f6,#f7f0ff);border:1px dashed #f0c8d6;position:relative;overflow:hidden;animation:enter .6s .1s both}
+.fact:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 90% 10%,#ffd9e6 0,transparent 40%);opacity:.6;pointer-events:none}
+.fact .fact-ico{font-size:22px;flex:none;animation:bob 3.4s ease-in-out infinite}
+.fact .fact-txt{font-size:12.5px;line-height:1.55;color:#8a6474}
+.fact b{color:#b05f7b}
+
+/* ЛЕТАЮЩИЕ СЕРДЕЧКИ */
+.hearts{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.heart{position:absolute;bottom:-30px;font-size:14px;opacity:0;animation:floatUp linear infinite}
+@keyframes floatUp{0%{opacity:0;transform:translateY(0) rotate(0)}10%{opacity:.7}90%{opacity:.4}100%{opacity:0;transform:translateY(-420px) rotate(40deg)}}
+
+/* КОНФЕТТИ */
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:9px;height:9px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:0}}
+
+@media(max-width:420px){.card{border-radius:24px}.actions .btn{padding:13px 12px}.option{padding:12px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+  <header class="header">
+    <div class="seal">💌</div>
+    <h1>Опрос особой важности</h1>
+    <p class="intro">Секретная анкета для одного очень милого человека.<br>Заполнение повышает настроение. Научно не доказано, но звучит убедительно ✨</p>
+  </header>
+  <div class="progress" aria-label="Прогресс"><span class="active"></span><span></span><span></span><span></span></div>
+
+  <form id="survey">
+    <section class="step active" data-step="0">
+      <div class="kicker">Досье № 001 · пункт первый</div>
+      <h2>Ну что, как прошёл твой день?</h2>
+      <p class="hint">Комиссия по хорошему настроению внимательно слушает. И, возможно, немного скучала.</p>
+      <div class="options">
+        <label class="option"><input type="radio" name="day" value="Прекрасно!"> ☀️ Прекрасно, я сегодня солнышко</label>
+        <label class="option"><input type="radio" name="day" value="Хорошо"> 🌷 Хорошо, жаловаться не на что</label>
+        <label class="option"><input type="radio" name="day" value="Обычно"> 🙂 Как обычно, день как день</label>
+        <label class="option"><input type="radio" name="day" value="Так себе"> 🫠 Так себе, обнимашки не помешали бы</label>
+      </div>
+      <div class="joke">Подсказка: ответ «меня сегодня все бесили» тоже принимается. Мы не осуждаем. Почти.</div>
+    </section>
+
+    <section class="step" data-step="1">
+      <div class="kicker">Пункт второй · измерения</div>
+      <h2>Оцени настроение от 1 до 10</h2>
+      <p class="hint">Показания прибора могут быть неточными, особенно если рядом есть шоколад.</p>
+      <div class="rangebox">
+        <div class="rangehead"><span>1 — плед и тишина</span><span class="score" id="score">7</span><span>10 — сияю ✨</span></div>
+        <input type="range" name="mood" id="mood" min="1" max="10" value="7">
+        <div class="moodface" id="face">😊</div>
+      </div>
+      <label class="fieldlabel" for="good">А что сегодня было приятного?</label>
+      <textarea id="good" name="good" maxlength="700" placeholder="Даже маленькая приятность считается 💗"></textarea>
+      <div class="fact">
+        <span class="fact-ico">🐧</span>
+        <span class="fact-txt"><b>Милый факт:</b> пингвины находят свою пару и потом дарят ей камешек. Мы тоже считаем, что маленькие подарки — это важно.</span>
+      </div>
+      <div class="joke">Если ничего — официально назначаем тебе приятность. Например, эту анкету. Скромно, знаем.</div>
+    </section>
+
+    <section class="step" data-step="2">
+      <div class="kicker">Пункт третий · вопрос государственной важности</div>
+      <h2>Пойдём гулять в четверг? 🌙</h2>
+      <p class="hint">Вопрос составлен комиссией лично мной. Комиссия очень надеется на положительный ответ.</p>
+      <div class="options">
+        <label class="option"><input type="radio" name="walk" value="Да, конечно!"> 💗 Да, конечно!</label>
+        <label class="option"><input type="radio" name="walk" value="Да, с удовольствием!"> 🥰 Да, с удовольствием!</label>
+        <label class="option"><input type="radio" name="walk" value="Не могу в четверг"> 🙈 В четверг не могу, давай в другой день</label>
+        <label class="option"><input type="radio" name="walk" value="Пока не уверена"> 🐣 Пока не уверена, нужно подумать</label>
+      </div>
+      <div class="fact">
+        <span class="fact-ico">🌼</span>
+        <span class="fact-txt"><b>Милый факт:</b> выдры держатся за лапки во время сна, чтобы их не унесло течением. На всякий случай: на прогулке я тоже не против держаться за руку.</span>
+      </div>
+      <div id="yesDetails" style="display:none">
+        <label class="fieldlabel" for="yesTime">Во сколько тебе было бы удобно?</label>
+        <div class="row"><input id="yesTime" name="yesTime" type="time"><span class="joke" style="margin:0">Я постараюсь даже не опоздать. Это обещание уровня «почти железное» 😇</span></div>
+      </div>
+      <div id="noDetails" style="display:none">
+        <label class="fieldlabel" for="altDate">Тогда выбирай дату, когда тебя можно украсть на прогулку 💐</label>
+        <input id="altDate" name="altDate" type="date">
+        <label class="fieldlabel" for="altTime">И примерное время (если уже знаешь)</label>
+        <input id="altTime" name="altTime" type="time">
+        <div class="joke">Ничего страшного! Перенос прогулки — не провал операции, а просто смена даты в календаре 😌</div>
+      </div>
+    </section>
+
+    <section class="step" data-step="3">
+      <div class="kicker">Последний пункт · почти финиш</div>
+      <h2>Есть что добавить в секретное досье?</h2>
+      <p class="hint">Например, пожелание, идея для прогулки или требование взять вкусняшки.</p>
+      <textarea id="extra" name="extra" maxlength="700" placeholder="Можно оставить пустым. Но вкусняшки я бы записал..."></textarea>
+      <div class="fact">
+        <span class="fact-ico">🦊</span>
+        <span class="fact-txt"><b>Милый факт:</b> лисы иногда дарят друг другу «игрушки» — палочки и шишки. Если ты что-то попросишь, считай, это уже почти официальный подарок.</span>
+      </div>
+      <div class="joke">После отправки анкета улетит по секретному каналу. Голубь-почтальон уже на низком старте 🕊️</div>
+    </section>
+
+    <label class="hp">Leave blank<input name="website" tabindex="-1" autocomplete="off"></label>
+    <div class="actions" id="actions">
+      <button class="btn back" id="back" type="button" style="display:none">← Назад</button>
+      <button class="btn primary" id="next" type="button">Дальше →</button>
+    </div>
+    <div class="error" id="error" role="alert"></div>
+    <p class="note">Ответы отправятся автору анкеты. Никаких оценок — только желание сделать твой день чуточку лучше.</p>
+  </form>
+
+  <section class="done" id="done" style="display:none" aria-live="polite">
+    <div class="doneicon">💖</div>
+    <h2>Дело принято!</h2>
+    <p>Спасибо за ответы. Они уже отправлены, а твоё участие в этом опросе официально признано очень милым.</p>
+    <p><b>До встречи… возможно, уже в четверг 😉</b></p>
+  </section>
+</main>
+<script>
+const form=document.getElementById('survey'),steps=[...document.querySelectorAll('.step')],bars=[...document.querySelectorAll('.progress span')];
+let current=0;
+const mood=document.getElementById('mood'),score=document.getElementById('score'),face=document.getElementById('face');
+mood.addEventListener('input',()=>{
+  score.textContent=mood.value;
+  face.textContent=['😵','😔','🙁','😕','😐','🙂','😊','😄','🥰','🤩'][Number(mood.value)-1];
+  score.classList.remove('pop');face.classList.remove('pop');
+  void score.offsetWidth;
+  score.classList.add('pop');face.classList.add('pop');
+  setTimeout(()=>{score.classList.remove('pop');face.classList.remove('pop')},220);
+});
+function showStep(n){
+  current=n;
+  steps.forEach((s,i)=>s.classList.toggle('active',i===n));
+  bars.forEach((b,i)=>b.classList.toggle('active',i<=n));
+  document.getElementById('back').style.display=n===0?'none':'block';
+  document.getElementById('next').textContent=n===3?'Отправить ответы 💌':'Дальше →';
+  document.getElementById('error').style.display='none';
+}
+function selected(name){return form.querySelector(`input[name="${name}"]:checked`)?.value||''}
+
+/* искры при выборе */
+form.querySelectorAll('.option input').forEach(inp=>{
+  inp.addEventListener('change',()=>{
+    form.querySelectorAll('.option').forEach(o=>o.classList.remove('picked'));
+    inp.closest('.option').classList.add('picked');
+  });
+});
+
+form.querySelectorAll('input[name="walk"]').forEach(el=>el.addEventListener('change',()=>{
+ const yes=el.value.startsWith('Да'),no=el.value==='Не могу в четверг';
+ document.getElementById('yesDetails').style.display=yes?'block':'none';
+ document.getElementById('noDetails').style.display=no?'block':'none';
+}));
+document.getElementById('back').addEventListener('click',()=>showStep(Math.max(0,current-1)));
+document.getElementById('next').addEventListener('click',async()=>{
+ const err=document.getElementById('error');err.style.display='none';
+ if(current===0&&!selected('day'))return fail('Выбери вариант, как прошёл день :)');
+ if(current===2){
+   const w=selected('walk');if(!w)return fail('Остался один очень важный вопрос 💗');
+   if(w.startsWith('Да')&&!document.getElementById('yesTime').value)return fail('Выбери хотя бы примерное время — я подстроюсь!');
+   if(w==='Не могу в четверг'&&!document.getElementById('altDate').value)return fail('Тогда выбери другую дату, чтобы прогулка не потерялась в пространстве-времени 🌷');
+ }
+ if(current<3){showStep(current+1);return}
+ const data=new FormData(form);
+ const payload={day:selected('day'),mood:Number(data.get('mood')),good:data.get('good')||'',walk:selected('walk'),yesTime:data.get('yesTime')||'',altDate:data.get('altDate')||'',altTime:data.get('altTime')||'',extra:data.get('extra')||'',website:data.get('website')||''};
+ const btn=document.getElementById('next');btn.disabled=true;btn.textContent='Голубь уже летит…';
+ try{
+   const r=await fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+   const result=await r.json().catch(()=>({}));
+   if(!r.ok)throw new Error(result.error||'Не получилось отправить ответы. Попробуй ещё раз.');
+   form.style.display='none';document.getElementById('done').style.display='block';
+   burstConfetti();
+ }catch(e){fail(e.message);btn.disabled=false;btn.textContent='Отправить ответы 💌'}
+});
+function fail(msg){const e=document.getElementById('error');e.textContent=msg;e.style.display='block';e.style.animation='none';void e.offsetWidth;e.style.animation='shake .4s'}
+
+/* летающие сердечки */
+(function hearts(){
+  const box=document.getElementById('hearts');
+  const emojis=['💗','💖','💕','🌸','✨','💞'];
+  for(let i=0;i<10;i++){
+    const h=document.createElement('span');
+    h.className='heart';
+    h.textContent=emojis[i%emojis.length];
+    h.style.left=(5+Math.random()*90)+'%';
+    h.style.animationDuration=(7+Math.random()*6)+'s';
+    h.style.animationDelay=(Math.random()*8)+'s';
+    h.style.fontSize=(11+Math.random()*10)+'px';
+    box.appendChild(h);
+  }
+})();
+
+/* конфетти */
+function burstConfetti(){
+  const colors=['#e98ba7','#d77e9d','#c9b1ec','#ffd9e6','#f7c6d8','#b9a3e3'];
+  const wrap=document.createElement('div');
+  wrap.className='confetti';
+  document.body.appendChild(wrap);
+  for(let i=0;i<80;i++){
+    const c=document.createElement('i');
+    c.style.left=Math.random()*100+'vw';
+    c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration=(1.8+Math.random()*1.8)+'s';
+    c.style.animationDelay=(Math.random()*.5)+'s';
+    c.style.width=c.style.height=(5+Math.random()*8)+'px';
+    c.style.borderRadius=Math.random()>.5?'50%':'2px';
+    wrap.appendChild(c);
+  }
+  setTimeout(()=>wrap.remove(),4000);
+}
+</script>
+</body></html>

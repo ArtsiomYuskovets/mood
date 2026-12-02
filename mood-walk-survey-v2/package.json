@@ -1,0 +1,6 @@
+{
+  "name": "mood-walk-survey",
+  "version": "2.0.0",
+  "private": true,
+  "dependencies": { "resend": "^4.0.0" }
+}
